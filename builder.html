@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCV - أنشئ سيرتك الذاتية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <!-- قسم نموذج الإدخال -->
+    <div class="builder-container" id="inputSection">
+        <div class="form-wrapper">
+            <h2><i class="fas fa-pen-alt"></i> أدخل بياناتك</h2>
+            
+            <div class="form-group">
+                <label>اختر اللغة / Language</label>
+                <select id="cvLang" onchange="toggleLang()">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+            <form id="cvForm" onsubmit="return false;">
+                
+                <!-- الصورة والاسم الأساسي -->
+                <div class="form-group">
+                    <label>الصورة الشخصية</label>
+                    <input type="file" id="photoInput" accept="image/*">
+                </div>
+                
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" id="fullName" placeholder="مثال: أحمد محمد" required>
+                </div>
+
+                <div class="form-group">
+                    <label>المسمى الوظيفي *</label>
+                    <input type="text" id="jobTitle" placeholder="مثال: مهندس برمجيات" required>
+                </div>
+
+                <!-- معلومات الاتصال -->
+                <div class="form-section-title"><i class="fas fa-address-card"></i> معلومات الاتصال</div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>البريد الإلكتروني *</label>
+                        <input type="email" id="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group half">
+                        <label>رقم الهاتف *</label>
+                        <input type="tel" id="phone" placeholder="+966 55..." required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>المدينة / البلد</label>
+                        <input type="text" id="city" placeholder="مثال: الرياض، السعودية">
+                    </div>
+                    <div class="form-group half">
+                        <label>رابط LinkedIn (اختياري)</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+                    </div>
+                </div>
+
+                <!-- التعليم -->
+                <div class="form-section-title"><i class="fas fa-graduation-cap"></i> التعليم</div>
+                
+                <div class="form-group">
+                    <label>المؤهل الدراسي</label>
+                    <input type="text" id="degree" placeholder="مثال: بكالوريوس علوم الحاسب">
+                </div>
+
+                <div class="form-group">
+                    <label>اسم الجامعة</label>
+                    <input type="text" id="university" placeholder="مثال: جامعة الملك سعود">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>سنة التخرج</label>
+                        <input type="text" id="gradYear" placeholder="مثال: 2022">
+                    </div>
+                    <div class="form-group half">
+                        <label>المعدل الجامعي (اختياري)</label>
+                        <input type="text" id="gpa" placeholder="مثال: 3.8 من 4 أو 90%">
+                    </div>
+                </div>
+
+                <!-- الخبرات العملية -->
+                <div class="form-section-title"><i class="fas fa-briefcase"></i> الخبرات العملية</div>
+                
+                <div id="experienceContainer">
+                    <div class="experience-item">
+                        <div class="form-group">
+                            <label>اسم الشركة</label>
+                            <input type="text" class="exp-company" placeholder="مثال: شركة التقنية">
+                        </div>
+                        <div class="form-group">
+                            <label>المسمى الوظيفي</label>
+                            <input type="text" class="exp-title" placeholder="مثال: مطور ويب">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>من</label>
+                                <input type="text" class="exp-from" placeholder="مثال: 2020">
+                            </div>
+                            <div class="form-group half">
+                                <label>إلى</label>
+                                <input type="text" class="exp-to" placeholder="مثال: 2022 أو الآن">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>أهم المهام والإنجازات (كل نقطة في سطر)</label>
+                            <textarea class="exp-tasks" rows="3" placeholder="• تطوير موقع الشركة&#10;• تحسين الأداء بنسبة 30%&#10;• العمل ضمن فريق"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn-add" onclick="addExperience()"><i class="fas fa-plus"></i> إضافة خبرة أخرى</button>
+
+                <!-- الدورات والشهادات -->
+                <div class="form-section-title"><i class="fas fa-certificate"></i> الدورات والشهادات (اختياري)</div>
+                
+                <div id="certificatesContainer">
+                    <div class="certificate-item">
+                        <div class="form-group">
+                            <label>اسم الدورة / الشهادة</label>
+                            <input type="text" class="cert-name" placeholder="مثال: دورة تطوير الويب">
+                        </div>
+                        <div class="form-group">
+                            <label>الجهة المقدمة</label>
+                            <input type="text" class="cert-org" placeholder="مثال: Coursera">
+                        </div>
+                        <div class="form-group">
+                            <label>سنة الحصول عليها</label>
+                            <input type="text" class="cert-year" placeholder="مثال: 2021">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn-add" onclick="addCertificate()"><i class="fas fa-plus"></i> إضافة دورة أخرى</button>
+
+                <!-- المهارات واللغات -->
+                <div class="form-section-title"><i class="fas fa-globe"></i> المهارات واللغات</div>
+                
+                <div class="form-group">
+                    <label>المهارات (افصل بينها بفواصل)</label>
+                    <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, Photoshop, Excel">
+                </div>
+
+                <div id="languagesContainer">
+                    <div class="language-item">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>اللغة</label>
+                                <input type="text" class="lang-name" placeholder="مثال: العربية">
+                            </div>
+                            <div class="form-group half">
+                                <label>مستوى الإتقان</label>
+                                <select class="lang-level">
+                                    <option value="ممتاز">ممتاز</option>
+                                    <option value="جيد جداً">جيد جداً</option>
+                                    <option value="جيد">جيد</option>
+                                    <option value="متوسط">متوسط</option>
+                                    <option value="أساسي">أساسي</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn-add" onclick="addLanguage()"><i class="fas fa-plus"></i> إضافة لغة أخرى</button>
+
+                <button type="button" class="btn-generate" onclick="generateCV()">إنشاء السيرة الذاتية</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- قسم المعاينة -->
+    <div class="preview-container" id="previewSection" style="display: none;">
+        <div class="actions">
+            <button class="btn-back" onclick="goBack()">تعديل البيانات</button>
+            <button class="btn-download" onclick="downloadPDF()">تحميل PDF <i class="fas fa-download"></i></button>
+        </div>
+
+        <!-- قالب السيرة الذاتية -->
+        <div id="cv-template" class="cv-page">
+            <!-- القسم الأيسر -->
+            <div class="cv-left">
+                <div class="profile-img-container">
+                    <img id="cvPhoto" src="" alt="الصورة الشخصية">
+                </div>
+                
+                <div class="left-content">
+                    <div class="contact-info">
+                        <h3 id="lblContact">معلومات الاتصال</h3>
+                        <p><i class="fas fa-envelope"></i> <span id="cvEmail"></span></p>
+                        <p><i class="fas fa-phone"></i> <span id="cvPhone"></span></p>
+                        <p id="cvCityRow" style="display: none;"><i class="fas fa-map-marker-alt"></i> <span id="cvCity"></span></p>
+                        <p id="cvLinkedinRow" style="display: none;"><i class="fab fa-linkedin"></i> <span id="cvLinkedin"></span></p>
+                    </div>
+
+                    <div class="skills-section">
+                        <h3 id="lblSkills">المهارات</h3>
+                        <div id="cvSkillsList" class="skills-grid"></div>
+                    </div>
+
+                    <div class="lang-section" id="cvLangSection" style="display: none;">
+                        <h3 id="lblLanguages">اللغات</h3>
+                        <div id="cvLanguagesList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الأيمن -->
+            <div class="cv-right">
+                <div class="header-right">
+                    <h1 id="cvName">الاسم الكامل</h1>
+                    <h2 id="cvJob">المسمى الوظيفي</h2>
+                </div>
+
+                <div class="section" id="educationSection">
+                    <h3 class="section-title"><span id="lblEdu">التعليم</span></h3>
+                    <div id="cvEducation" class="text-block"></div>
+                    <div id="cvGPA" class="gpa-block" style="display: none;"></div>
+                </div>
+
+                <div class="section" id="experienceSection">
+                    <h3 class="section-title"><span id="lblExp">الخبرات العملية</span></h3>
+                    <div id="cvExperience" class="text-block"></div>
+                </div>
+
+                <div class="section" id="certificatesSection" style="display: none;">
+                    <h3 class="section-title"><span id="lblCert">الدورات والشهادات</span></h3>
+                    <div id="cvCertificates" class="text-block"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+:root {
+    --dark-blue: #0d47a1;
+    --light-blue: #2196f3;
+    --white: #ffffff;
+    --bg-gradient: linear-gradient(135deg, #0d47a1, #2196f3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* الصفحة الرئيسية */
+.landing-bg {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo i {
+    margin-left: 10px;
+}
+
+.hero-card {
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    margin-bottom: 30px;
+}
+
+.hero-card h1 {
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.hero-card p {
+    color: #666;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.btn-start {
+    display: inline-block;
+    background-color: var(--light-blue);
+    color: var(--white);
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 3px solid var(--light-blue);
+}
+
+.btn-start:hover {
+    background-color: var(--white);
+    color: var(--light-blue);
+    transform: translateY(-3px);
+}
+
+.lang-switch {
+    margin-bottom: 25px;
+    color: #999;
+    font-size: 0.95rem;
+}
+
+.landing-bg footer {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
+
+/* صفحة الإنشاء */
+.builder-container {
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    background: #f4f4f4;
+}
+
+.form-wrapper {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 650px;
+    border-top: 6px solid var(--light-blue);
+    border: 2px solid var(--light-blue);
+    border-radius: 10px;
+}
+
+.form-wrapper h2 {
+    color: var(--dark-blue);
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 1.8rem;
+}
+
+.form-wrapper h2 i {
+    margin-left: 10px;
+    color: var(--light-blue);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--dark-blue);
+    font-size: 1rem;
+}
+
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: var(--white);
+}
+
+.form-group input:focus, 
+.form-group textarea:focus, 
+.form-group select:focus {
+    border-color: var(--light-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+}
+
+.btn-generate {
+    width: 100%;
+    padding: 15px;
+    background: var(--light-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-generate:hover {
+    background: var(--dark-blue);
+    transform: translateY(-2px);
+}
+
+/* قسم المعاينة */
+.preview-container {
+    padding: 30px 20px;
+    background: #e0e0e0;
+    min-height: 100vh;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-back {
+    padding: 12px 25px;
+    background: #666;
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    background: #444;
+}
+
+.btn-download {
+    padding: 12px 25px;
+    background: var(--dark-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-download:hover {
+    background: var(--light-blue);
+}
+
+/* قالب السيرة الذاتية A4 */
+.cv-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: var(--white);
+    display: flex;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* القسم الأيسر */
+.cv-left {
+    width: 35%;
+    background: var(--dark-blue);
+    color: var(--white);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.profile-img-container {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    border: 5px solid var(--white);
+    overflow: hidden;
+    background: rgba(255,255,255,0.2);
+}
+
+.profile-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.left-content {
+    text-align: right;
+    padding: 0 10px;
+}
+
+.contact-info {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.contact-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--light-blue);
+    border-bottom: 2px solid var(--light-blue);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.contact-info i {
+    margin-left: 8px;
+    color: var(--light-blue);
+}
+
+.skills-section h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--light-blue);
+    border-bottom: 2px solid var(--light-blue);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-box {
+    background: var(--light-blue);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* القسم الأيمن */
+.cv-right {
+    width: 65%;
+    background: var(--white);
+    padding: 30px;
+    border-right: 3px solid var(--light-blue);
+}
+
+.header-right {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--light-blue);
+}
+
+.header-right h1 {
+    color: var(--dark-blue);
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.header-right h2 {
+    color: var(--light-blue);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.section {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: var(--dark-blue);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--light-blue);
+    display: inline-block;
+}
+
+.text-block {
+    color: #444;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+/* تجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .cv-page {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .cv-left, .cv-right {
+        width: 100%;
+    }
+    
+    .cv-left {
+        border-right: none;
+        border-bottom: 3px solid var(--light-blue);
+    }
+    
+    .hero-card {
+        padding: 30px 20px;
+    }
+    
+    .hero-card h1 {
+        font-size: 1.5rem;
+    }
+    
+    .

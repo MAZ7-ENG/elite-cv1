@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCV - أنشئ سيرتك الذاتية الاحترافية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 🔹 الإعلان العلوي -->
+    <div class="ad-banner-top" id="adTop">
+        <button class="ad-close" onclick="closeAd()">×</button>
+        <div class="ad-content">
+            <!-- 📌 ضع كود Google AdSense هنا -->
+            <div class="ad-placeholder">
+                <span>📢 مساحة إعلانية</span>
+                <small>أضف كود الإعلان من Google AdSense هنا</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="landing-bg">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-file-alt"></i> EliteCV
+            </div>
+
+            <div class="hero-card">
+                <h1>أنشئ سيرتك الذاتية الاحترافية</h1>
+                <p>أداة متكاملة لبناء سيرة ذاتية توافق المعايير العالمية (ATS)، بأسلوب أنيق وبسيط خلال دقائق.</p>
+                <div class="lang-switch">
+                    <span>🇸🇦 العربية</span> | <span>🇺🇸 English</span>
+                </div>
+                <a href="builder.html" class="btn-start">ابدأ الآن <i class="fas fa-arrow-left"></i></a>
+            </div>
+
+            <footer>
+                &copy; 2023 EliteCV. جميع الحقوق محفوظة.
+            </footer>
+        </div>
+    </div>
+
+    <!-- 🔹 أنماط الإعلان العلوي -->
+    <style>
+        .ad-banner-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #0d47a1, #2196f3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .ad-banner-top.closed {
+            display: none;
+        }
+
+        .ad-content {
+            width: 100%;
+            max-width: 728px;
+            height: 90px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .ad-placeholder {
+            text-align: center;
+            color: #0d47a1;
+        }
+
+        .ad-placeholder span {
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .ad-placeholder small {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .ad-close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .ad-close:hover {
+            background: rgba(0,0,0,0.6);
+        }
+
+        /* تعديل الهامش العلوي للمحتوى */
+        body {
+            padding-top: 120px;
+        }
+
+        .landing-bg {
+            min-height: calc(100vh - 120px);
+        }
+    </style>
+
+    <!-- 🔹 سكريبت إغلاق الإعلان -->
+    <script>
+        function closeAd() {
+            document.getElementById('adTop').classList.add('closed');
+            localStorage.setItem('adClosed', 'true');
+            document.body.style.paddingTop = '0';
+            document.querySelector('.landing-bg').style.minHeight = '100vh';
+        }
+
+        window.onload = function() {
+            if(localStorage.getItem('adClosed') === 'true') {
+                document.getElementById('adTop').classList.add('closed');
+                document.body.style.paddingTop = '0';
+                document.querySelector('.landing-bg').style.minHeight = '100vh';
+            }
+        }
+    </script>
+
+</body>
+</html>
